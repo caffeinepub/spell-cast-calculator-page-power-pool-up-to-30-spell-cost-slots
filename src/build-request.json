@@ -1,0 +1,80 @@
+{
+  "kind": "build_request",
+  "title": "Add named save/load for spell configurations (Magic Books)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-5",
+      "text": "Implement backend persistence for multiple named spell configurations per user (keyed by the caller Principal), where each configuration stores the current Power Pool value and all 30 spell slots (name + cost string).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "recent-messages-3"
+        ],
+        "quotes": [
+          "Please add a way to save the page as a it's own thing with a name, example - MAGIC BOOK 1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes update/query methods to: save a named configuration, list saved configurations for the current caller, load a specific saved configuration, and delete a saved configuration.",
+        "Saved data includes: powerPool string and an array of exactly 30 spell entries with name string and cost string, preserving user input formatting.",
+        "Data is persisted across canister upgrades using stable state.",
+        "All methods are safe for anonymous callers (either store under anonymous Principal or return a clear error), and do not allow reading/writing other users’ saved configurations."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add UI controls to save the current calculator state as a named configuration and to load/delete previously saved configurations.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "recent-messages-3"
+        ],
+        "quotes": [
+          "Please add a way to save the page as a it's own thing with a name, example - MAGIC BOOK 1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "SpellCalculatorPage includes a “Save” section with: a text input for configuration name (example placeholder: \"MAGIC BOOK 1\") and a button labeled \"Save\".",
+        "SpellCalculatorPage includes a list or dropdown of saved configurations for the current user with actions: \"Load\" and \"Delete\" (and/or a combined selector + buttons).",
+        "On Save: if the name already exists for the user, the UI clearly indicates whether it will overwrite and requires an explicit confirm (or provides a dedicated \"Overwrite\" action).",
+        "On Load: the UI replaces the current power pool and all spell rows with the saved configuration values.",
+        "UI shows loading and error states for save/list/load/delete operations using React Query (no page refresh required).",
+        "All user-facing text added for this feature is in English."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add an authentication affordance so users can reliably access their own saved configurations via Internet Identity.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "recent-messages-3"
+        ],
+        "quotes": [
+          "Please add a way to save the page as a it's own thing with a name, example - MAGIC BOOK 1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "SpellCalculatorPage header (or near the save/load controls) includes a \"Sign in\" button when the user is not authenticated, using the existing Internet Identity provider.",
+        "When authenticated, the UI shows a \"Sign out\" button (and optionally the Principal short form) using the existing Internet Identity context.",
+        "If a user is not signed in and attempts to save, the UI prompts them to sign in (or allows anonymous saving but clearly indicates it is anonymous).",
+        "No edits are made to frontend immutable hook files; the UI composes existing hooks (useInternetIdentity/useActor) as-is."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo; do not introduce additional backend services.",
+    "Do not edit files under frontend/src/components/ui (compose them instead).",
+    "Do not edit frontend immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx."
+  ],
+  "nonGoals": [
+    "Sharing saved configurations between different users.",
+    "Real-time collaboration or syncing across multiple open sessions.",
+    "Import/export to external files or third-party storage."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

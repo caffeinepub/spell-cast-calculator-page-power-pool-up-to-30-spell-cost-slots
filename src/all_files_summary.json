@@ -1,0 +1,21 @@
+{
+  "backend/main.mo": "Actor storing user-specific spell configurations with access control, allowing save, load, and delete after validating slot counts.",
+  "backend/migration.mo": "No-op migration module returning the state unchanged.",
+  "feature_evidence.json": "Report linking features to frontend files, components, and test IDs for saved configurations and authentication.",
+  "frontend-file-summaries.txt": "Prewritten summaries describing key frontend files for styles, pages, hooks, and components.",
+  "frontend/index.css": "Defines global Tailwind base styles and OKLCH color variables for light and dark themes.",
+  "frontend/index.html": "Application HTML entry point mounting the React root and loading main.tsx.",
+  "frontend/src/App.tsx": "Root component setting up React Query and rendering the spell calculator page.",
+  "frontend/src/components/AuthControls.tsx": "Sign‑in/out UI using Internet Identity with state handling and query cache clearing on logout.",
+  "frontend/src/components/SpellConfigurationControls.tsx": "UI to save, load, and delete spell configurations with authentication checks and overwrite handling.",
+  "frontend/src/hooks/useActor.ts": "Creates an authenticated or anonymous backend actor and refreshes dependent queries when identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides Internet Identity login/logout state management and exposes the user's identity.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for retrieving, saving, and deleting caller spell configurations via the backend actor.",
+  "frontend/src/index.css": "Defines Tailwind layers and custom OKLCH theme variables for light and dark modes with fantasy‑styled typography.",
+  "frontend/src/main.tsx": "Bootstraps the React app with React Query and Internet Identity providers and loads global styles.",
+  "frontend/src/pages/SpellCalculatorPage.tsx": "Implements the main spell calculator UI with power pool input, 30 spell slots, max‑cast computation, and configuration loading/reset.",
+  "frontend/src/utils/numberParsing.ts": "Provides safe parsing for non‑negative numeric strings, returning null for invalid input.",
+  "frontend/src/utils/urlParams.ts": "Utility helpers for reading, storing, and persisting URL parameters using query strings, hash routing, and sessionStorage.",
+  "frontend/tailwind.config.js": "Configures Tailwind theme extensions, custom colors from CSS variables, fonts, shadows, animations, and plugins.",
+  "project_state.json": "Tracks project metadata, feature requirements, and current development state for the spell calculator app."
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-ui-controls-to-save-the-current-calculator-state-as-a-named-configuration-and-to-load-delete-previously-saved-configurations",
+      "featureTitle": "Add UI controls to save the current calculator state as a named configuration and to load/delete previously saved configurations.",
+      "files": [
+        "frontend/src/components/SpellConfigurationControls.tsx",
+        "frontend/src/pages/SpellCalculatorPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-authentication-affordance-so-users-can-reliably-access-their-own-saved-configurations-via-internet-identity",
+      "featureTitle": "Add an authentication affordance so users can reliably access their own saved configurations via Internet Identity.",
+      "files": [
+        "frontend/src/components/AuthControls.tsx",
+        "frontend/src/components/SpellConfigurationControls.tsx",
+        "frontend/src/pages/SpellCalculatorPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

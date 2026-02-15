@@ -1,0 +1,63 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Named save/load UI for spell configurations (Magic Books)",
+  "requirements": [
+    {
+      "id": "REQ-6",
+      "summary": "Add save/load/delete controls on SpellCalculatorPage with React Query-backed persistence and overwrite confirmation.",
+      "acceptanceCriteria": [
+        "SpellCalculatorPage includes a “Save” section with: a text input for configuration name (example placeholder: \"MAGIC BOOK 1\") and a button labeled \"Save\".",
+        "SpellCalculatorPage includes a list or dropdown of saved configurations for the current user with actions: \"Load\" and \"Delete\" (and/or a combined selector + buttons).",
+        "On Save: if the name already exists for the user, the UI clearly indicates whether it will overwrite and requires an explicit confirm (or provides a dedicated \"Overwrite\" action).",
+        "On Load: the UI replaces the current power pool and all spell rows with the saved configuration values.",
+        "UI shows loading and error states for save/list/load/delete operations using React Query (no page refresh required).",
+        "All user-facing text added for this feature is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useSpellConfigurations.ts",
+          "operation": "create",
+          "description": "Create React Query hooks (list/save/delete) for spell configurations using the actor from core-infrastructure (useActor) and backendInterface methods (getAllCallerConfigs, setCallerConfig, deleteCallerConfig). Ensure hooks expose loading/error states and invalidate cached lists on mutations. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SpellConfigurationControls.tsx",
+          "operation": "create",
+          "description": "Create a composed UI block for saving/loading/deleting named configurations: name input + Save button, saved-config selector/list, Load and Delete actions, and overwrite confirmation modal. Use shadcn-ui components (e.g., Button/Input/Select/AlertDialog) by composing existing UI components without editing frontend/src/components/ui. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/SpellCalculatorPage.tsx",
+          "operation": "modify",
+          "description": "Wire the new SpellConfigurationControls into SpellCalculatorPage (no new routes): pass current powerPool + 30 spell slots to Save, and implement an applyLoadedConfiguration callback that replaces power pool and all 30 spell rows on Load. Show React Query loading/error states surfaced by the hooks. Ensure overwrite requires explicit confirmation when a saved name already exists. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add Internet Identity sign-in/sign-out affordance near save/load controls without editing immutable hooks, and gate save attempts appropriately.",
+      "acceptanceCriteria": [
+        "SpellCalculatorPage header (or near the save/load controls) includes a \"Sign in\" button when the user is not authenticated, using the existing Internet Identity provider.",
+        "When authenticated, the UI shows a \"Sign out\" button (and optionally the Principal short form) using the existing Internet Identity context.",
+        "If a user is not signed in and attempts to save, the UI prompts them to sign in (or allows anonymous saving but clearly indicates it is anonymous).",
+        "No edits are made to frontend immutable hook files; the UI composes existing hooks (useInternetIdentity/useActor) as-is."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AuthControls.tsx",
+          "operation": "create",
+          "description": "Create a small auth control component that composes the existing useInternetIdentity hook to show \"Sign in\" (when not authenticated) and \"Sign out\" (when authenticated). On sign out, clear React Query cached data via QueryClient.clear() as recommended by the authorization component. Optionally display a short Principal form when authenticated. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SpellConfigurationControls.tsx",
+          "operation": "modify",
+          "description": "Integrate auth state into the save UX by composing useInternetIdentity (no hook edits): if unauthenticated and user clicks Save, prompt them to sign in (or explicitly label that saving is anonymous if allowing it). Disable or adjust controls to reflect authentication and actor availability. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/SpellCalculatorPage.tsx",
+          "operation": "modify",
+          "description": "Wire AuthControls into SpellCalculatorPage header or adjacent to the save/load section, ensuring the correct Sign in/Sign out button is shown based on useInternetIdentity identity state, without modifying immutable hook files. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

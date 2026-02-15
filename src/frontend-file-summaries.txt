@@ -1,0 +1,10 @@
+{
+  "frontend/src/index.css": "Global styles implementing a fantasy parchment/ink theme with warm sepia tones for light mode and candlelit dark mode, using OKLCH color system and serif typography.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with custom serif fonts (Georgia, Garamond), parchment shadow effects, and fantasy-themed color tokens.",
+  "frontend/src/App.tsx": "Root application component wrapped with QueryClientProvider for React Query state management.",
+  "frontend/src/pages/SpellCalculatorPage.tsx": "Main spell calculator page with power pool input, 30 spell slots, save/load controls, authentication integration, and configuration management.",
+  "frontend/src/utils/numberParsing.ts": "Utility function to safely parse and validate non-negative numeric inputs, returning null for invalid values.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for managing spell configurations (list, save, delete) with proper actor integration and cache invalidation.",
+  "frontend/src/components/AuthControls.tsx": "Authentication control component that displays sign in/out button with principal preview, using Internet Identity and clearing cache on logout.",
+  "frontend/src/components/SpellConfigurationControls.tsx": "Complete save/load/delete UI for spell configurations with overwrite confirmation, sign-in prompts, and loading states using shadcn components."
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Build an HTML page that calculates how many times spells can be cast from a list given a shared pool of power, supporting up to 30 spells with individual costs, and allowing users to save/load named spell configurations (e.g., \"MAGIC BOOK 1\").",
+  "architectural_notes": [
+    "Consider persisting named spell configurations locally (e.g., via browser localStorage) so saved \"books\" remain available across reloads."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-ui-that-lets-the-user-enter-a-total-power-pool-value-and-define-up-to-30-spells-each-with-a-spell-name-and-a-numeric-cost",
+      "title": "Create a single-page UI that lets the user enter a total Power Pool value and define up to 30 spells, each with a spell name and a numeric cost.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-calculations-that-for-each-spell-row-compute-and-display-the-maximum-number-of-casts-possible-from-the-current-power-pool-using-that-spell-s-cost-maxcasts-floor-powerpool-cost-handling-edge-cases-safely",
+      "title": "Implement calculations that, for each spell row, compute and display the maximum number of casts possible from the current Power Pool using that spell's cost (maxCasts = floor(powerPool / cost)), handling edge cases safely.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-usability-features-row-reset-clear-validation-messaging-for-invalid-numeric-inputs-and-a-compact-layout-suitable-for-managing-up-to-30-spells-at-once",
+      "title": "Add basic usability features: row reset/clear, validation messaging for invalid numeric inputs, and a compact layout suitable for managing up to 30 spells at once.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-consistent-visual-theme-appropriate-for-a-spell-calculator-page-including-colors-typography-and-component-styling-and-use-it-across-the-entire-page",
+      "title": "Apply a consistent visual theme appropriate for a spell calculator page, including colors, typography, and component styling, and use it across the entire page.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-ui-controls-to-save-the-current-calculator-state-as-a-named-configuration-and-to-load-delete-previously-saved-configurations",
+      "title": "Add UI controls to save the current calculator state as a named configuration and to load/delete previously saved configurations.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-authentication-affordance-so-users-can-reliably-access-their-own-saved-configurations-via-internet-identity",
+      "title": "Add an authentication affordance so users can reliably access their own saved configurations via Internet Identity.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create an HTML page to input a power pool and up to 30 spells with costs, and calculate how many times each spell can be cast from the pool.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add ability to save the current power pool + up to 30 spells as a named configuration (e.g., \"MAGIC BOOK 1\") and load it later.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Implement backend persistence for multiple named spell configurations per user (keyed by the caller Principal), where each configuration stores the current Power Pool value and all 30 spell slots (name + cost string).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Spell cast calculator page (power pool + up to 30 spell cost slots)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
